@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dough &amp; Co. order page</title>
+<meta name="claude:search" content="One-page order site for Dough &amp; Co. cinnamon buns in North Miami Beach. Customers pick boxes of 6 or 12, see the total and send the order as a ready-written WhatsApp message. Red, cream and brown bakery website with a photo of frosted buns. Also called a landing page, order form or menu page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Soft, fluffy cinnamon buns. 6 for $20, 12 for $38. Pickup in North Miami Beach. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,800;9..144,900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#A91C2C;--deep:#7F1220;--brown:#5E230B;--cream:#FEF3DA;--sand:#F5E6C8;--pink:#FEB0C0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--cream);color:var(--brown);font:17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:'opsz' 24;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,50px)}
+p{margin:0}img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(20px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 32px 14px;border:0;border-radius:99px;font:900 21px/1.1 Fraunces,Georgia,serif;font-variation-settings:'opsz' 24;text-decoration:none;cursor:pointer;background:var(--red);color:var(--cream)}
+.btn:hover{background:var(--deep)}
+:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* the video column keeps the clip's own shape (28:38), so nothing is cut off */
+.hero{--h:clamp(560px,92vh,860px);background:var(--red);color:var(--cream);display:grid;grid-template-columns:minmax(0,1fr) min(46vw,calc(var(--h)*.737));min-height:min(var(--h),62.4vw)}
+.hero .copy{padding:clamp(24px,4vw,56px) clamp(20px,4.5vw,72px) clamp(32px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:clamp(32px,3.7vw,56px);align-items:flex-start}
+.hero h1{font-size:clamp(58px,9.2vw,128px);line-height:.95}
+.hero .lead{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:30em;margin:20px 0 clamp(28px,2.6vw,38px)}
+.hero .btn{background:var(--cream);color:var(--red);min-height:clamp(64px,5vw,76px);padding:14px clamp(38px,3.4vw,50px) 17px;font-size:clamp(24px,1.9vw,28px)}.hero .btn:hover{background:#fff}
+.hero .btn{animation:pulse 2s ease-in-out infinite}.hero .btn:hover,.hero .btn:focus-visible{animation-play-state:paused}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(254,243,218,.45)}50%{transform:scale(1.045)}70%,99%{box-shadow:0 0 0 16px rgba(254,243,218,0)}}
+.hero{overflow:clip}.hero .copy{position:relative;z-index:1}
+.hero .pic{position:relative;overflow:hidden}
+.hero .pic video{position:absolute;top:0;right:0;width:98%;height:100%;object-fit:cover;object-position:50% 50%}
+/* the red ends in a piped-frosting edge: waves beside the video, drips above it on phones */
+.hero .edge{position:absolute;display:block;pointer-events:none}.hero .pic .edge.side{left:-1px;top:0;width:13%;height:100%;fill:none}.hero .pic .edge.top{display:none}
+.hero .pic button{position:absolute;right:12px;bottom:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(94,35,11,.72);color:var(--cream);cursor:pointer;display:grid;place-items:center}.hero .pic svg{width:22px;height:22px;fill:currentColor}
+.hero :focus-visible{outline-color:var(--cream)}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media(max-width:900px){.hero .copy{gap:20px}.hero .logo{width:96px}}
+</style>
+<header class="hero">
+<div class="copy">
+<img class="logo" src="img/logo-light.png" alt="Dough &amp; Co." width="140">
+<div>
+<h1>Get your own.</h1>
+<p class="lead">Soft, fluffy cinnamon buns with cream cheese frosting.</p>
+<a class="btn" href="#order">Order a box</a>
+</div>
+</div>
+<div class="pic"><video id="film" src="img/frosting-centered.mp4" poster="img/frosting-centered-first.jpg" autoplay muted loop playsinline preload="auto" aria-label="Cream cheese frosting being piped over a box of cinnamon buns"></video><svg class="edge side" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path fill="#FEF3DA" d="M63 -60C67 -38 90 26 87 70C84 114 42 159 43 205C44 251 90 299 91 345C92 391 53 436 51 480C49 524 83 566 81 610C79 654 38 700 39 745C40 790 86 836 89 880C92 924 59 977 57 1010C55 1043 74 1068 77 1080L-20 1080L-20 -60Z"/><path fill="#A91C2C" d="M46 -60C50 -38 73 26 70 70C67 114 25 159 26 205C27 251 73 299 74 345C75 391 36 436 34 480C32 524 66 566 64 610C62 654 21 700 22 745C23 790 69 836 72 880C75 924 42 977 40 1010C38 1043 57 1068 60 1080L-20 1080L-20 -60Z"/></svg><svg class="edge top" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#FEF3DA" d="M-60 55C-40 60 22 89 60 87C98 85 130 43 170 41C210 39 260 75 300 75C340 75 370 36 410 39C450 42 498 94 540 95C582 96 620 47 660 43C700 39 743 74 780 73C817 72 846 37 880 39C914 41 955 82 985 85C1015 88 1048 60 1060 55L1060 -20L-60 -20Z"/><path fill="#A91C2C" d="M-60 40C-40 45 22 74 60 72C98 70 130 28 170 26C210 24 260 60 300 60C340 60 370 21 410 24C450 27 498 79 540 80C582 81 620 32 660 28C700 24 743 59 780 58C817 57 846 22 880 24C914 26 955 67 985 70C1015 73 1048 45 1060 40L1060 -20L-60 -20Z"/></svg><button type="button" id="filmBtn" aria-label="Pause video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+</header>
+
+<main>
+<style>
+#order{padding-block:clamp(48px,7vw,96px)}
+.week{display:inline-block;margin-top:16px;padding:8px 18px 9px;border-radius:99px;background:var(--red);color:var(--cream);font-size:18px}
+.order{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:32px}
+.box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:24px 0;border-top:3px solid var(--brown)}
+.box .big{font-size:clamp(30px,4vw,40px)}.box .big b{color:var(--red);font-weight:900}
+.box p{grid-column:1}
+#menu[data-menu=nd] [data-kind=d],#menu[data-menu=d] [data-kind=nd],#menu:not([data-menu=both]) .grp{display:none}
+#kindword{white-space:nowrap}@media(max-width:480px){.week{font-size:16px!important;padding-inline:16px!important}}
+.grp{font-size:26px;color:var(--red);margin:0 0 12px}.box+.grp{margin-top:34px}
+.step{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--brown);background:none;color:var(--brown);font:700 26px/1 'DM Sans',sans-serif;cursor:pointer;padding:0 0 3px}
+.step button:hover{background:var(--brown);color:var(--cream)}
+.step output{min-width:42px;text-align:center;font:900 30px/1 Fraunces,Georgia,serif}
+.f{display:block;margin-top:18px;font-weight:700}
+.f input{display:block;width:100%;margin-top:6px;padding:13px 16px;min-height:52px;border:2.5px solid var(--brown);border-radius:12px;background:#fff;color:var(--brown);font:16px/1.4 'DM Sans',sans-serif}
+.f span{font-weight:400}
+.sum{background:var(--brown);color:var(--cream);border-radius:28px;padding:clamp(24px,3vw,36px)}
+.sum :focus-visible{outline-color:var(--cream)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tot .big{font-size:26px}.tot output{font:900 52px/1 Fraunces,Georgia,serif;color:var(--pink)}
+.msg{margin:20px 0;padding:18px 20px;border-radius:22px 22px 6px 22px;background:var(--cream);color:var(--brown);white-space:pre-line;overflow-wrap:anywhere}
+.sum .btn{width:100%}.sum .copy{background:none;border:2.5px solid var(--cream);margin-top:12px}.sum .copy:hover{background:var(--cream);color:var(--brown)}
+.sum small{display:block;margin-top:16px;font-size:15px;line-height:1.5}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+@media(max-width:900px){.order{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="order" class="wrap">
+<h2>Build your order</h2>
+<!-- THIS WEEK'S MENU: data-menu="nd" (non-dairy), "d" (dairy) or "both". The line, the boxes and the order message follow it. -->
+<p class="week">This week&rsquo;s buns are <b id="kindword">non-dairy</b></p>
+<div class="order">
+<div id="menu" data-menu="nd">
+<h3 class="grp" data-kind="nd">Non-dairy</h3>
+<div class="box" data-kind="nd"><h3 class="big">6 buns <b id="p_nd6">$20</b></h3><p>For one very focused person.</p>
+<div class="step"><button type="button" data-k="nd6" data-d="-1" aria-label="One less box of 6 non-dairy">&minus;</button><output id="nd6" aria-live="polite">0</output><button type="button" data-k="nd6" data-d="1" aria-label="One more box of 6 non-dairy">+</button></div></div>
+<div class="box" data-kind="nd" style="border-bottom:3px solid var(--brown)"><h3 class="big">12 buns <b id="p_nd12">$38</b></h3><p>For a household that can&rsquo;t be trusted.</p>
+<div class="step"><button type="button" data-k="nd12" data-d="-1" aria-label="One less box of 12 non-dairy">&minus;</button><output id="nd12" aria-live="polite">0</output><button type="button" data-k="nd12" data-d="1" aria-label="One more box of 12 non-dairy">+</button></div></div>
+<h3 class="grp" data-kind="d">Dairy</h3>
+<div class="box" data-kind="d"><h3 class="big">6 buns <b id="p_d6">$25</b></h3><p>For one very focused person.</p>
+<div class="step"><button type="button" data-k="d6" data-d="-1" aria-label="One less box of 6 dairy">&minus;</button><output id="d6" aria-live="polite">0</output><button type="button" data-k="d6" data-d="1" aria-label="One more box of 6 dairy">+</button></div></div>
+<div class="box" data-kind="d" style="border-bottom:3px solid var(--brown)"><h3 class="big">12 buns <b id="p_d12">$45</b></h3><p>For a household that can&rsquo;t be trusted.</p>
+<div class="step"><button type="button" data-k="d12" data-d="-1" aria-label="One less box of 12 dairy">&minus;</button><output id="d12" aria-live="polite">0</output><button type="button" data-k="d12" data-d="1" aria-label="One more box of 12 dairy">+</button></div></div>
+<label class="f" for="who">Your name<input id="who" autocomplete="name" enterkeyhint="done" maxlength="60" placeholder="So we know whose box it is"></label>
+<label class="f" for="note">Anything else? <span>(optional)</span><input id="note" enterkeyhint="done" maxlength="160" placeholder="A question, an allergy, a birthday"></label>
+</div>
+<div class="sum" id="sum">
+<div class="tot"><span class="big">Total</span><output id="total" aria-live="polite">$0</output></div>
+<p class="msg" id="msg">Select your boxes and your order message shows up here.</p>
+<a class="btn" id="send" href="https://wa.me/14109821518" target="_blank" rel="noopener">Order with WhatsApp</a>
+<button class="btn copy" id="copy" type="button">Copy the message</button>
+<small>WhatsApp opens with your order written for you. Just press send. Rather text? Copy the message and send it to <b>410-982-1518</b>. Your order is set once we message you back.</small>
+</div>
+</div>
+</section>
+
+<style>
+.how{background:var(--sand);padding-block:clamp(48px,7vw,88px)}
+.how ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.how li{border-top:3px solid var(--red);padding-top:18px}
+.how h3{font-size:28px;margin-bottom:8px;color:var(--red)}
+@media(max-width:900px){.how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how"><div class="wrap">
+<h2>How it works</h2>
+<ol>
+<li><h3>Message us</h3><p>Pick your boxes above and send the order on WhatsApp or by text.</p></li>
+<li><h3>We message back</h3><p>We&rsquo;ll send you an order confirmation and a text with where and when to pick up your order.</p></li>
+<li><h3>Pick up</h3><p>Come by in North Miami Beach. Try to make it home with the box closed.</p></li>
+</ol></div></section>
+
+<style>
+.strip{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);background:var(--brown);color:var(--cream)}
+.strip img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:50% 72%}
+.qa{padding:clamp(40px,6vw,84px) clamp(20px,4.5vw,72px)}
+.faq{margin-top:22px;border-top:2px solid rgba(254,243,218,.35)}.faq details{border-bottom:2px solid rgba(254,243,218,.35)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;font:900 21px/1.2 Fraunces,Georgia,serif;font-variation-settings:'opsz' 24}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";flex:none;font:700 28px/1 'DM Sans',sans-serif;color:var(--pink)}.faq details[open] summary::after{content:"\2212"}
+.faq p{padding:0 32px 18px 0}.qa :focus-visible{outline-color:var(--cream)}
+@media(max-width:900px){.strip{grid-template-columns:minmax(0,1fr)}.strip img{height:300px}}
+</style>
+<section class="strip">
+<img src="img/buns-close.jpg" alt="Close-up of cinnamon buns under thick frosting" loading="lazy">
+<div class="qa"><h2>Good questions</h2><div class="faq">
+<details open><summary>Are the buns non-dairy?</summary><p>It depends on the week. We bake dairy buns sometimes, so check the line above the order boxes to see what we&rsquo;re baking. When it says non-dairy, it&rsquo;s absolutely non-dairy: the buns and the cream cheese frosting.</p></details>
+<details><summary>I have an allergy. Can I eat them?</summary><p>Text us before you order and we&rsquo;ll tell you exactly what&rsquo;s in them. If it&rsquo;s a dairy allergy, please know that we bake with dairy some weeks.</p></details>
+<details><summary>Where do I pick up?</summary><p>North Miami Beach. We send the address when we confirm.</p></details>
+<details><summary>Do I have to share?</summary><p>No. That&rsquo;s why there are two sizes.</p></details>
+</div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--red);color:var(--cream);padding-block:clamp(48px,7vw,88px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.sign{text-align:center}.sign img{width:140px;margin:0 auto 20px}.sign .reach{justify-content:center}
+@media(max-width:900px){.sign{text-align:left}.sign img{width:110px;margin:0 0 16px}.sign .reach{justify-content:flex-start}}
+footer h2{font-size:clamp(42px,7vw,84px);line-height:.98}
+footer a.num{font:900 clamp(26px,3.4vw,38px)/1.2 Fraunces,Georgia,serif;text-decoration-thickness:3px;text-underline-offset:6px;white-space:nowrap}
+footer .btn{background:var(--cream);color:var(--red);margin-top:24px}footer .btn:hover{background:#fff}
+.reach{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.reach svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reach svg.solid{fill:currentColor;stroke:none}
+footer .reach .btn{margin:0;padding:0;width:60px;height:60px;flex:none}footer :focus-visible{outline-color:var(--cream)}
+</style>
+<footer><div class="wrap">
+<div><h2>Still reading?<br>Order.</h2><a class="btn" href="#order">Back to the buns</a></div>
+<div class="sign"><img src="img/mark-cream.png" alt="" width="140"><a class="num" href="tel:+14109821518">410-982-1518</a><div class="reach">
+<a class="btn" href="tel:+14109821518" aria-label="Call us" title="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+<a class="btn" href="sms:+14109821518" aria-label="Text us" title="Text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 10h.01M12 10h.01M16 10h.01"/></svg></a>
+<a class="btn" href="https://wa.me/14109821518" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp"><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<a class="btn" href="https://www.instagram.com/doughandco_fl/" target="_blank" rel="noopener" aria-label="Dough &amp; Co. on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><path d="M17.5 6.5h.01"/></svg></a>
+</div>
+<p style="margin-top:20px">Dough &amp; Co., North Miami Beach</p></div>
+</div></footer>
+
+<style>
+.bar{display:none}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:900px){
+.wrap{max-width:620px;padding-inline:20px}
+
+.hero .copy{align-items:center;text-align:center;padding:28px 20px 30px;gap:18px}
+.hero .logo{width:112px}
+.hero h1{font-size:clamp(36px,12.3vw,84px);white-space:nowrap}
+.hero .lead{font-size:18px;margin:12px auto 22px}
+.hero .btn{width:100%;max-width:420px}
+#order{padding-block:40px 44px}
+.order{gap:28px;margin-top:22px}
+.box{padding:18px 0;row-gap:8px}.box .big{font-size:clamp(25px,7.6vw,34px)}.box p{grid-column:1/-1}.step{grid-row:1}
+.step{gap:4px}.step button{width:52px;height:52px}.step output{min-width:40px}
+.f input{min-height:56px}
+.sum{padding:24px 20px;border-radius:24px;scroll-margin-top:16px}
+.sum .btn{min-height:62px;font-size:clamp(17px,5.1vw,22px);padding-inline:10px}#send,.sum small b{white-space:nowrap}
+.how{padding-block:40px}
+.how ol{gap:0;margin-top:20px;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;padding:16px 0;border-top-width:2px}
+.how li::before{content:counter(s);grid-row:1/3;box-sizing:border-box;width:46px;height:46px;border-radius:50%;background:var(--red);color:var(--cream);display:flex;align-items:center;justify-content:center;font:900 23px/1 Fraunces,Georgia,serif;padding-bottom:3px}
+.how h3{font-size:23px;margin-bottom:4px}
+.strip img{height:230px;min-height:0}
+.qa{padding:36px 20px 40px}.qa>*{max-width:580px;margin-inline:auto}
+footer{padding-block:44px calc(120px + env(safe-area-inset-bottom))}
+footer .wrap{flex-direction:column;align-items:stretch;gap:36px;text-align:center}
+footer h2{font-size:44px}footer .btn{width:100%;max-width:420px;margin-top:20px}
+.sign{text-align:center}.sign img{margin:0 auto 14px}footer a.num{font-size:34px}.sign .reach{justify-content:center;gap:16px}
+@media(max-width:640px){.hero .pic{aspect-ratio:28/40}.hero .pic video{width:100%;top:5%;height:95%}.hero .pic .edge.side{display:none}.hero .pic .edge.top{display:block;left:0;top:-1px;width:100%;height:13%}}
+@media(min-width:641px){.hero h1{font-size:6.4vw}.hero .copy{padding-inline:28px}}
+.bar{position:fixed;inset:auto 0 0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--brown);color:var(--cream);border-top:3px solid var(--cream);transition:transform .25s;visibility:visible}
+.bar.off{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.bar b{display:block;font:900 27px/1.05 Fraunces,Georgia,serif;color:var(--pink)}
+.bar span{display:block;font-size:14px;line-height:1.3}
+.bar .btn{flex:none;min-height:52px;padding:10px 24px 12px;font-size:20px}
+.bar :focus-visible{outline-color:var(--cream)}
+}
+</style>
+<div class="bar off" id="bar"><div aria-live="off"><b id="barTotal">Hungry?</b><span id="barItems">Pick a box to start</span></div><a class="btn" id="barGo" href="#order">Pick a box</a></div>
+
+<script>
+{
+const PRICE={nd6:20,nd12:38,d6:25,d12:45}, PHONE='14109821518', el=i=>document.getElementById(i);
+const KEYS=Object.keys(PRICE), kindOf=k=>k.startsWith('nd')?'nd':'d', WORD={nd:'non-dairy',d:'dairy',both:'dairy and non-dairy'};
+let n={nd6:0,nd12:0,d6:0,d12:0};
+const menu=()=>el('menu').dataset.menu, on=k=>menu()==='both'||menu()===kindOf(k);
+const dollars=v=>'$'+(v%1?v.toFixed(2):v);
+const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const box=k=>`${n[k]} ${n[k]>1?'boxes':'box'} of ${k.replace(/\D/g,'')}${menu()==='both'?' '+WORD[kindOf(k)]:''}`;
+function draw(){
+  for(const k of KEYS){if(!on(k))n[k]=0;el(k).textContent=n[k];el('p_'+k).textContent=dollars(PRICE[k])}
+  el('kindword').textContent=WORD[menu()];
+  const picked=KEYS.filter(k=>n[k]), total=picked.reduce((a,k)=>a+n[k]*PRICE[k],0), items=list(picked.map(box)), count=picked.reduce((a,k)=>a+n[k],0);
+  const who=el('who').value.trim(), note=el('note').value.trim();
+  const text=total?`Hi! I'd like to order ${items} (${dollars(total)} total).${who?`\nName: ${who}`:''}${note?`\nNote: ${note}`:''}`:'Select your boxes and your order message shows up here.';
+  el('total').textContent=dollars(total); el('msg').textContent=text;
+  const send=el('send');
+  if(total)send.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`; else send.removeAttribute('href');
+  el('barTotal').textContent=total?dollars(total):'Hungry?'; el('barItems').textContent=menu()==='both'&&count?`${count} ${count>1?'boxes':'box'}`:items||'Pick a box to start'; el('barGo').textContent=total?'Finish order':'Pick a box'; el('barGo').setAttribute('href',total?'#sum':'#order');
+  send.setAttribute('aria-disabled',!total); el('copy').disabled=!total; el('copy').setAttribute('aria-disabled',!total);
+  window.claude?.hot?.snapshot(()=>({n,who:el('who').value,note:el('note').value}));
+}
+document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;n[k]=Math.min(20,Math.max(0,n[k]+ +b.dataset.d));draw()}));
+for(const i of['who','note'])el(i).addEventListener('input',draw);
+el('copy').addEventListener('click',async()=>{
+  const c=el('copy');
+  try{await navigator.clipboard.writeText(el('msg').textContent);c.textContent='Copied. Now send it to us'}
+  catch{const r=document.createRange();r.selectNodeContents(el('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Selected. Press and hold to copy'}
+  setTimeout(()=>c.textContent='Copy the message',3500);
+});
+// Top video: tap to pause or play; stays still for people who turned motion off
+const film=el('film'), fb=el('filmBtn'), icon=()=>{fb.setAttribute('aria-label',film.paused?'Play video':'Pause video');fb.querySelector('path').setAttribute('d',film.paused?'M8 5v14l11-7z':'M7 5h4v14H7zM13 5h4v14h-4z')};
+film.addEventListener('play',icon);film.addEventListener('pause',icon);fb.addEventListener('click',()=>film.paused?film.play().catch(()=>{}):film.pause());
+film.muted=true; if(matchMedia('(prefers-reduced-motion:reduce)').matches){film.autoplay=false;film.pause()} else film.play().catch(()=>{}); icon();
+// Phone order bar: hidden while the top button or the send button is on screen
+const seen=new Set(), io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));el('bar').classList.toggle('off',seen.size>0)});
+[document.querySelector('.hero .btn'),el('send')].forEach(x=>io.observe(x));
+// the hub uses this to set the week's menu and prices once the site is online
+window.doughMenu=(kind,prices)=>{if(WORD[kind])el('menu').dataset.menu=kind;for(const k of KEYS)if(prices?.[k]>0)PRICE[k]=prices[k];draw()};
+const start=d=>{if(d?.n){for(const k of KEYS)n[k]=+d.n[k]||0;el('who').value=d.who||'';el('note').value=d.note||''}draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
